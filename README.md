@@ -1,3 +1,5 @@
+**English** | [Português](docs/README.pt.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [简体中文](docs/README.zh-CN.md) | [日本語](docs/README.ja.md) | [Deutsch](docs/README.de.md) | [Русский](docs/README.ru.md)
+
 <a href="https://rojson.org"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/logo.svg" alt="ROJSON" width="420"></a>
 
 **ROJSON stores and transports the same data as JSON, in a binary file organized in columns. Each field name is written once, and you can open only the fields you need.**
@@ -417,6 +419,7 @@ Questions, problems and ideas go in the [issues](https://github.com/rojson-org/r
 - [examples](examples): an orders API that uses the libraries.
 - [tests](tests): the cross tests.
 - [tools](tools): the script that updates the licenses of other authors.
+- [docs](docs): this page in other languages.
 
 The project has other repositories: [rojson-benchmarks](https://github.com/rojson-org/rojson-benchmarks) measures size and time, [rojson-website](https://github.com/rojson-org/rojson-website) has the site, and [rojson-brand](https://github.com/rojson-org/rojson-brand) has the logo.
 
@@ -545,3 +548,23 @@ The current version is 0.5.0. Until version 1.0, a file opens only in the same 0
 The specification, the libraries and the examples use the [MIT license](LICENSE). The ROJSON name and logo have [their own rules](https://github.com/rojson-org/rojson-brand/blob/main/LICENSE.md).
 
 The Python package and the PHP extension include compiled Rust libraries by other authors. Their licenses are in the `THIRD-PARTY-LICENSES.txt` of each package. After you change a Rust dependency, run `python tools/third_party_licenses.py`.
+
+## ☕ Help restock the coffee
+
+ROJSON is free, but it is written on a lot of coffee. If it saved you some bytes, you can help the developer keep the supply going.
+
+There is no ROJSON coin or token. Just coffee.
+
+**Bitcoin** (Bitcoin network)
+
+```
+bc1qpnp7jysrfzt6j99fap3vrnxul5vxekpfem5622
+```
+
+**Ethereum** (Ethereum network) and **BNB** (BNB Smart Chain)
+
+```
+0xe5BF3EA715c946530b01451fe2AbbeC5dFC5F0C4
+```
+
+Please check the network before sending, because transfers cannot be reversed. Thank you!
