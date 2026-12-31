@@ -1,0 +1,96 @@
+name: Python packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  VERSIONS: 3.10 3.11 3.12 3.13 3.14
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-latest, name: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, name: linux-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          docker run --rm -v "$PWD/packages:/io" -w /io/python \
+            ghcr.io/pyo3/maturin@sha256:dad778e86dbe868abc7664845049f20f1be6f1e4517ed6f104222b5dcd0ac4c5 \
+            build --release --locked --sdist --out /io/wheels --interpreter $VERSIONS
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Test
+        run: |
+          pip install pillow
+          pip install --no-index --only-binary rojson --find-links packages/wheels rojson
+          cd packages/python/tests && python -m unittest
+      - name: Keep one copy of the source package
+        if: matrix.name != 'linux-x86_64'
+        run: sudo rm packages/wheels/*.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: packages/wheels
+          retention-days: 7
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: windows-latest, name: windows-x86_64, target: x86_64-pc-windows-msvc }
+          - { runner: macos-latest, name: macos-universal2, target: universal2-apple-darwin }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: |
+            3.10
+            3.11
+            3.12
+            3.13
+            3.14
+      - if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - name: Build
+        working-directory: packages/python
+        run: |
+          python -m pip install maturin==1.17.3
+          for version in $VERSIONS; do
+            if [ "$RUNNER_OS" = Windows ]; then
+              interpreter=$(py "-$version-64" -c "import sys; print(sys.executable)" 2>/dev/null || ls -d "$(cygpath "$RUNNER_TOOL_CACHE")"/Python/"$version".*/x64/python.exe | tail -n 1)
+            else
+              interpreter=$(ls -d "$RUNNER_TOOL_CACHE"/Python/"$version".*/*/bin/python3 | tail -n 1)
+            fi
+            python -m maturin build --release --locked --target "${{ matrix.target }}" --out ../wheels --interpreter "$interpreter"
+          done
+      - name: Test
+        run: |
+          python -m pip install pillow
+          python -m pip install --no-index --find-links packages/wheels rojson
+          cd packages/python/tests && python -m unittest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: packages/wheels
+          retention-days: 7
