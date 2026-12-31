@@ -18,8 +18,5 @@
     "autoload": {
         "psr-4": { "Rojson\\": "src/" },
         "files": ["src/functions.php"]
-    },
-    "scripts": {
-        "test": "php tests/run.php"
     }
 }

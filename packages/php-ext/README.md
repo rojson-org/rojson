@@ -47,6 +47,8 @@ To write and read record by record (`Rojson\Rojson::writeStream` and `readStream
 
 ## Tests
 
+The tests are in the main repository. Run them from the folder [packages/php-ext](https://github.com/rojson-org/rojson/tree/main/packages/php-ext):
+
 ```sh
 php -d extension=./modules/rojson.so ../php/tests/run.php
 php -d extension=./modules/rojson.so tests/hostile.php

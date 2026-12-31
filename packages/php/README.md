@@ -20,7 +20,7 @@ rojson_decode($bytes, true, fields: ['id']);   // only the id field
 
 If the [extension](https://github.com/rojson-org/rojson/tree/main/packages/php-ext) is loaded, the library uses it to go faster. Your code stays the same.
 
-Tests: `php tests/run.php`.
+Tests: `php tests/run.php`, from the folder [packages/php](https://github.com/rojson-org/rojson/tree/main/packages/php) of the main repository.
 
 ## License
 
