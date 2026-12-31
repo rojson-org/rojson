@@ -26,7 +26,10 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.82 stable --profile minimal --component rustfmt,clippy,rust-docs
-      - run: cargo +1.82 test --release --locked
+      - name: Build with the oldest supported version
+        run: cargo +1.82 build --release --locked
+        working-directory: packages/rust
+      - run: cargo +stable test --release --locked
         working-directory: packages/rust
       - run: cargo +stable package --locked
         working-directory: packages/rust
