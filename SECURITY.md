@@ -6,7 +6,7 @@ Only the latest series, currently 0.5.
 
 ## Reporting a vulnerability
 
-The private channel will be published here before the first release. Until then, do not open a public report with the details.
+Send it through the [private form](https://github.com/rojson-org/rojson/security/advisories/new) or to security@rojson.org. Please do not open a public issue before the fix.
 
 Include the language, the library version and a file that reproduces the problem.
 
