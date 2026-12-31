@@ -25,18 +25,17 @@ JSON のレコードの一覧では、すべてのレコードですべてのフ
 JavaScript ライブラリは依存関係のない 1 つのファイルなので、最も手軽に試せます。Node.js 22 以降が必要です。
 
 ```sh
-git clone https://github.com/rojson-org/rojson
 mkdir shop
 cd shop
 npm init -y
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 次のコードを `example.mjs` として保存します。
 
 ```js
 import { readFileSync, writeFileSync } from "node:fs";
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const orders = [
   { id: 1, customer: "Kelly", total: 59.9 },
@@ -117,9 +116,9 @@ ROJSON は次の用途に適しています。
 <a href="https://rojson.org/ja/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> Rust のパッケージは crates.io にあります。ほかのパッケージはまだ公開レジストリにありません。現時点では、このリポジトリから利用してください。
+> PHP、Python、JavaScript、Rust のパッケージは公開レジストリにあります。ほかのパッケージは、現時点ではこのリポジトリから利用してください。
 
-プロジェクトのフォルダーの隣にリポジトリをクローンし、以下のコマンドをプロジェクト内で実行します。
+ほかの言語では、プロジェクトのフォルダーの隣にリポジトリをクローンし、以下のコマンドをプロジェクト内で実行します。
 
 ```sh
 git clone https://github.com/rojson-org/rojson
@@ -132,8 +131,7 @@ git clone https://github.com/rojson-org/rojson
 PHP 8.1 以降と `zlib` が必要です。コードは [packages/php](../packages/php) にあります。
 
 ```sh
-composer config repositories.rojson path ../rojson/packages/php
-composer require rojson/rojson:@dev
+composer require rojson/rojson
 ```
 
 ```php
@@ -156,10 +154,10 @@ docker compose run --rm --build php tests
 <summary><b>Python</b></summary>
 <br>
 
-Python 3.10 以降が必要です。インストール時にライブラリをコンパイルするため、Rust 1.82 以降も必要です。コードは [packages/python](../packages/python) にあります。
+Python 3.10 以降が必要です。パッケージ名は `pyrojson` で、コードでは `rojson` をインポートします。コードは [packages/python](../packages/python) にあります。
 
 ```sh
-pip install ../rojson/packages/python
+pip install pyrojson
 ```
 
 ```python
@@ -186,11 +184,11 @@ rojson inspect orders.rojson
 Node.js 22 以降と現行のブラウザーに対応しています。型定義も含まれています。コードは [packages/javascript](../packages/javascript) にあります。
 
 ```sh
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 ```js
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const bytes = ROJSON.stringify(orders);
 

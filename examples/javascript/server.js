@@ -1,5 +1,5 @@
 import express from "express";
-import ROJSON, { ROJSONError } from "rojson";
+import ROJSON, { ROJSONError } from "@rojson-org/rojson";
 
 const CONTENT_TYPE = "application/vnd.rojson";
 const app = express();

@@ -3,11 +3,11 @@
 ROJSON stores and transports data in `.rojson` files. Each field name is written once, and you can open only the fields you need. The package is a single file with no dependencies, for Node.js 22 or later and current browsers.
 
 ```sh
-npm install rojson
+npm install @rojson-org/rojson
 ```
 
 ```js
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const bytes = ROJSON.stringify([{ id: 1, name: "Kelly" }, { id: 2, name: "Lucas" }]);
 

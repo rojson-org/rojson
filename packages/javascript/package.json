@@ -1,5 +1,5 @@
 {
-  "name": "rojson",
+  "name": "@rojson-org/rojson",
   "version": "0.5.0",
   "license": "MIT",
   "description": "Stores and transports data in .rojson files. Each field name is written once, and you can open only the fields you need",
@@ -14,6 +14,7 @@
     ".": { "types": "./rojson.d.mts", "default": "./rojson.mjs" }
   },
   "files": ["rojson.mjs", "rojson.d.mts"],
+  "publishConfig": { "access": "public" },
   "sideEffects": false,
   "engines": { "node": ">=22" },
   "scripts": {

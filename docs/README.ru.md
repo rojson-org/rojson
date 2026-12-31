@@ -25,18 +25,17 @@
 Библиотека для JavaScript состоит из одного файла без зависимостей, поэтому её проще всего попробовать. Нужен Node.js 22 или новее.
 
 ```sh
-git clone https://github.com/rojson-org/rojson
 mkdir shop
 cd shop
 npm init -y
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 Сохраните этот код как `example.mjs`:
 
 ```js
 import { readFileSync, writeFileSync } from "node:fs";
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const orders = [
   { id: 1, customer: "Kelly", total: 59.9 },
@@ -117,9 +116,9 @@ JSON подойдёт лучше, если:
 <a href="https://rojson.org/ru/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> Пакет для Rust опубликован на crates.io. Остальных пока нет в публичных реестрах. Сейчас их можно использовать из этого репозитория.
+> Пакеты для PHP, Python, JavaScript и Rust опубликованы в публичных реестрах. Остальные пока можно использовать из этого репозитория.
 
-Клонируйте репозиторий рядом с папкой вашего проекта и выполняйте команды ниже внутри проекта:
+Для остальных языков клонируйте репозиторий рядом с папкой вашего проекта и выполняйте команды ниже внутри проекта:
 
 ```sh
 git clone https://github.com/rojson-org/rojson
@@ -132,8 +131,7 @@ git clone https://github.com/rojson-org/rojson
 PHP 8.1 или новее, с `zlib`. Код в [packages/php](../packages/php).
 
 ```sh
-composer config repositories.rojson path ../rojson/packages/php
-composer require rojson/rojson:@dev
+composer require rojson/rojson
 ```
 
 ```php
@@ -156,10 +154,10 @@ docker compose run --rm --build php tests
 <summary><b>Python</b></summary>
 <br>
 
-Python 3.10 или новее. При установке библиотека компилируется, поэтому нужен Rust 1.82 или новее. Код в [packages/python](../packages/python).
+Python 3.10 или новее. Пакет называется `pyrojson`, а в коде импортируется `rojson`. Код в [packages/python](../packages/python).
 
 ```sh
-pip install ../rojson/packages/python
+pip install pyrojson
 ```
 
 ```python
@@ -186,11 +184,11 @@ rojson inspect orders.rojson
 Node.js 22 или новее и современные браузеры. Типы включены. Код в [packages/javascript](../packages/javascript).
 
 ```sh
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 ```js
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const bytes = ROJSON.stringify(orders);
 

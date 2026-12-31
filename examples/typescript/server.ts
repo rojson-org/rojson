@@ -1,5 +1,5 @@
 import express, { type NextFunction, type Request, type Response } from "express";
-import ROJSON, { ROJSONError } from "rojson";
+import ROJSON, { ROJSONError } from "@rojson-org/rojson";
 import type { Order } from "./order.ts";
 
 const CONTENT_TYPE = "application/vnd.rojson";

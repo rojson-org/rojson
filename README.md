@@ -25,18 +25,17 @@ Files end in `.rojson`. Over HTTP, the type is `application/vnd.rojson`.
 The JavaScript library is one file with no dependencies, so it is the quickest one to try. You need Node.js 22 or later.
 
 ```sh
-git clone https://github.com/rojson-org/rojson
 mkdir shop
 cd shop
 npm init -y
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 Save this as `example.mjs`:
 
 ```js
 import { readFileSync, writeFileSync } from "node:fs";
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const orders = [
   { id: 1, customer: "Kelly", total: 59.9 },
@@ -117,9 +116,9 @@ Each name opens the guide for that language.
 <a href="https://rojson.org/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> The Rust package is on crates.io. The others are not in the public registries yet. For now, use them from this repository.
+> The packages for PHP, Python, JavaScript and Rust are in the public registries. For now, use the others from this repository.
 
-Clone the repository next to the folder of your project, and run the commands below inside your project:
+For the other languages, clone the repository next to the folder of your project, and run the commands below inside your project:
 
 ```sh
 git clone https://github.com/rojson-org/rojson
@@ -132,8 +131,7 @@ git clone https://github.com/rojson-org/rojson
 PHP 8.1 or later, with `zlib`. Code in [packages/php](packages/php).
 
 ```sh
-composer config repositories.rojson path ../rojson/packages/php
-composer require rojson/rojson:@dev
+composer require rojson/rojson
 ```
 
 ```php
@@ -156,10 +154,10 @@ docker compose run --rm --build php tests
 <summary><b>Python</b></summary>
 <br>
 
-Python 3.10 or later. The installation compiles the library, so it needs Rust 1.82 or later. Code in [packages/python](packages/python).
+Python 3.10 or later. The package is called `pyrojson`, and in your code you import `rojson`. Code in [packages/python](packages/python).
 
 ```sh
-pip install ../rojson/packages/python
+pip install pyrojson
 ```
 
 ```python
@@ -186,11 +184,11 @@ rojson inspect orders.rojson
 Node.js 22 or later, and current browsers. The types are included. Code in [packages/javascript](packages/javascript).
 
 ```sh
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 ```js
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const bytes = ROJSON.stringify(orders);
 

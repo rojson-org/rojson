@@ -25,18 +25,17 @@
 JavaScript 库只有一个文件，没有依赖，所以试用起来最快。需要 Node.js 22 或更高版本。
 
 ```sh
-git clone https://github.com/rojson-org/rojson
 mkdir shop
 cd shop
 npm init -y
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 将以下代码保存为 `example.mjs`：
 
 ```js
 import { readFileSync, writeFileSync } from "node:fs";
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const orders = [
   { id: 1, customer: "Kelly", total: 59.9 },
@@ -117,9 +116,9 @@ ROJSON 适合：
 <a href="https://rojson.org/zh/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> Rust 包已发布到 crates.io。其他包尚未发布到公共仓库。目前请直接从本代码仓库使用。
+> PHP、Python、JavaScript 和 Rust 的包已发布到公共仓库。其他包目前请直接从本代码仓库使用。
 
-将本仓库克隆到你的项目文件夹旁边，然后在项目中运行以下命令：
+对于其他语言，请将本仓库克隆到你的项目文件夹旁边，然后在项目中运行以下命令：
 
 ```sh
 git clone https://github.com/rojson-org/rojson
@@ -132,8 +131,7 @@ git clone https://github.com/rojson-org/rojson
 PHP 8.1 或更高版本，需要 `zlib`。代码位于 [packages/php](../packages/php)。
 
 ```sh
-composer config repositories.rojson path ../rojson/packages/php
-composer require rojson/rojson:@dev
+composer require rojson/rojson
 ```
 
 ```php
@@ -156,10 +154,10 @@ docker compose run --rm --build php tests
 <summary><b>Python</b></summary>
 <br>
 
-Python 3.10 或更高版本。安装时会编译库，因此需要 Rust 1.82 或更高版本。代码位于 [packages/python](../packages/python)。
+Python 3.10 或更高版本。包名为 `pyrojson`，在代码中导入 `rojson`。代码位于 [packages/python](../packages/python)。
 
 ```sh
-pip install ../rojson/packages/python
+pip install pyrojson
 ```
 
 ```python
@@ -186,11 +184,11 @@ rojson inspect orders.rojson
 Node.js 22 或更高版本，以及当前的浏览器。已包含类型定义。代码位于 [packages/javascript](../packages/javascript)。
 
 ```sh
-npm install ../rojson/packages/javascript
+npm install @rojson-org/rojson
 ```
 
 ```js
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const bytes = ROJSON.stringify(orders);
 

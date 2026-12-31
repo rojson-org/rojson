@@ -1,4 +1,4 @@
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 
 const ORDERS_URL = "http://localhost:8000/orders";
 const CONTENT_TYPE = "application/vnd.rojson";

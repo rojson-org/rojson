@@ -1,4 +1,4 @@
-import ROJSON from "rojson";
+import ROJSON from "@rojson-org/rojson";
 import type { Order } from "./order.ts";
 
 const ORDERS_URL = "http://localhost:8000/orders";
