@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 ini_set('memory_limit', '2G');
-require '/rojson/php/src/functions.php';
+require '/rojson/packages/php/src/functions.php';
 spl_autoload_register(static function (string $class): void {
     if (str_starts_with($class, 'Rojson\\')) {
-        require '/rojson/php/src/' . substr($class, 7) . '.php';
+        require '/rojson/packages/php/src/' . substr($class, 7) . '.php';
     }
 });
 
