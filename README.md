@@ -117,7 +117,7 @@ Each name opens the guide for that language.
 <a href="https://rojson.org/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> The packages are not in the public registries yet. For now, use them from this repository.
+> The Rust package is on crates.io. The others are not in the public registries yet. For now, use them from this repository.
 
 Clone the repository next to the folder of your project, and run the commands below inside your project:
 
@@ -374,7 +374,7 @@ rojson::value ids = rojson::decode(data, options);
 Rust 1.82 or later. Code in [packages/rust](packages/rust).
 
 ```sh
-cargo add --path ../rojson/packages/rust
+cargo add rojson
 ```
 
 ```rust

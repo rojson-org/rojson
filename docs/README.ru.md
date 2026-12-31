@@ -117,7 +117,7 @@ JSON подойдёт лучше, если:
 <a href="https://rojson.org/ru/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> Пакетов пока нет в публичных реестрах. Сейчас их можно использовать из этого репозитория.
+> Пакет для Rust опубликован на crates.io. Остальных пока нет в публичных реестрах. Сейчас их можно использовать из этого репозитория.
 
 Клонируйте репозиторий рядом с папкой вашего проекта и выполняйте команды ниже внутри проекта:
 
@@ -374,7 +374,7 @@ rojson::value ids = rojson::decode(data, options);
 Rust 1.82 или новее. Код в [packages/rust](../packages/rust).
 
 ```sh
-cargo add --path ../rojson/packages/rust
+cargo add rojson
 ```
 
 ```rust

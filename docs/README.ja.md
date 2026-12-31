@@ -117,7 +117,7 @@ ROJSON は次の用途に適しています。
 <a href="https://rojson.org/ja/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> パッケージはまだ公開レジストリにありません。現時点では、このリポジトリから利用してください。
+> Rust のパッケージは crates.io にあります。ほかのパッケージはまだ公開レジストリにありません。現時点では、このリポジトリから利用してください。
 
 プロジェクトのフォルダーの隣にリポジトリをクローンし、以下のコマンドをプロジェクト内で実行します。
 
@@ -374,7 +374,7 @@ rojson::value ids = rojson::decode(data, options);
 Rust 1.82 以降が必要です。コードは [packages/rust](../packages/rust) にあります。
 
 ```sh
-cargo add --path ../rojson/packages/rust
+cargo add rojson
 ```
 
 ```rust

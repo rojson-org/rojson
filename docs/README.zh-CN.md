@@ -117,7 +117,7 @@ ROJSON 适合：
 <a href="https://rojson.org/zh/languages"><img src="https://raw.githubusercontent.com/rojson-org/.github/main/profile/images/install/rust.svg" alt="Rust" height="30"></a>
 
 > [!NOTE]
-> 这些包尚未发布到公共仓库。目前请直接从本代码仓库使用。
+> Rust 包已发布到 crates.io。其他包尚未发布到公共仓库。目前请直接从本代码仓库使用。
 
 将本仓库克隆到你的项目文件夹旁边，然后在项目中运行以下命令：
 
@@ -374,7 +374,7 @@ rojson::value ids = rojson::decode(data, options);
 Rust 1.82 或更高版本。代码位于 [packages/rust](../packages/rust)。
 
 ```sh
-cargo add --path ../rojson/packages/rust
+cargo add rojson
 ```
 
 ```rust
