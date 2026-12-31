@@ -1,4 +1,4 @@
 fastapi==0.170.8
 httpx==0.29.0
-rojson>=0.5,<0.6
+pyrojson>=0.5,<0.6
 uvicorn==0.58.0

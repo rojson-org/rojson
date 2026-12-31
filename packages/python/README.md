@@ -3,8 +3,10 @@
 ROJSON stores and transports data in `.rojson` files. Each field name is written once, and you can open only the fields you need. Requires Python 3.10 or newer.
 
 ```sh
-pip install rojson
+pip install pyrojson
 ```
+
+The package is called `pyrojson` on PyPI. In your code, import `rojson`.
 
 ## Usage
 

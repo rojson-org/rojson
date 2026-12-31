@@ -3,7 +3,7 @@ requires = ["maturin>=1.9,<2"]
 build-backend = "maturin"
 
 [project]
-name = "rojson"
+name = "pyrojson"
 version = "0.5.0"
 description = "Stores and transports data in .rojson files. Each field name is written once, and you can open only the fields you need"
 authors = [{ name = "Renato Oliva" }]
