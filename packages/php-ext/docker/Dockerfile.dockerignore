@@ -1,0 +1,8 @@
+*
+!spec/conformance.json
+!packages/php
+!packages/php-ext
+!packages/rust
+!.cargo
+**/target
+**/vendor

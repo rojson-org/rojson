@@ -1,0 +1,50 @@
+module ROJSON
+  VERSION: String
+  FORMAT: String
+  CONTENT_TYPE: String
+  MAX_VALUES: Integer
+  MAX_BYTES: Integer
+
+  type value = nil | bool | Integer | Float | String | Array[value] | Hash[String, value] | Hash[Symbol, value]
+
+  class Error < StandardError
+  end
+
+  class ParserError < Error
+  end
+
+  class GeneratorError < Error
+  end
+
+  interface _Writable
+    def write: (String) -> untyped
+  end
+
+  interface _Readable
+    def read: (Integer) -> String?
+  end
+
+  def self.generate: (untyped value, ?compress: bool) -> String
+  def self.dump: (untyped value, ?compress: bool) -> String
+               | [T < _Writable] (untyped value, T io, ?compress: bool) -> T
+  def self.parse: (String source, ?symbolize_names: bool, ?fields: Array[String | Symbol]?, ?max_values: Integer?, ?max_bytes: Integer?) -> untyped
+  def self.load: (String | _Readable source, ?symbolize_names: bool, ?fields: Array[String | Symbol]?, ?max_values: Integer?, ?max_bytes: Integer?) -> untyped
+  def self.load_file: (String path, ?symbolize_names: bool, ?fields: Array[String | Symbol]?, ?max_values: Integer?, ?max_bytes: Integer?) -> untyped
+
+  class StreamWriter
+    def self.open: (untyped io, ?batch: Integer, ?append: bool, ?compress: bool) { (StreamWriter) -> void } -> StreamWriter
+    def initialize: (untyped io, ?batch: Integer, ?append: bool, ?compress: bool) -> void
+    def write: (untyped record) -> self
+    alias << write
+    def flush: () -> self
+    def close: () -> void
+  end
+
+  class StreamReader
+    include Enumerable[untyped]
+
+    def initialize: (_Readable io, ?symbolize_names: bool, ?fields: Array[String | Symbol]?, ?max_values: Integer?, ?max_bytes: Integer?) -> void
+    def each: () { (untyped record) -> void } -> self
+            | () -> Enumerator[untyped, self]
+  end
+end

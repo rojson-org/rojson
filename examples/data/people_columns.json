@@ -1,0 +1,10 @@
+{
+  "columns": ["name", "age", "occupation"],
+  "rows": [
+    ["Rodolfo", 30, "IT"],
+    ["Kelly", 25, "Administration"],
+    ["Gustavo", 28, "Construction"],
+    ["Mariana", 22, "Marketing"],
+    ["Lucas", 32, "Engineering"]
+  ]
+}

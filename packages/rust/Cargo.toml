@@ -1,0 +1,28 @@
+[package]
+name = "rojson"
+version = "0.5.0"
+edition = "2021"
+rust-version = "1.82"
+authors = ["Renato Oliva"]
+description = "Stores and transports data in .rojson files. Each field name is written once, and you can open only the fields you need"
+homepage = "https://rojson.org"
+repository = "https://github.com/rojson-org/rojson"
+readme = "README.md"
+license = "MIT"
+keywords = ["json", "serialization", "columnar", "binary"]
+categories = ["encoding", "parser-implementations"]
+include = ["/src", "/README.md", "/LICENSE"]
+
+[dependencies]
+crc32fast = "1"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+foldhash = "0.2"
+libdeflater = "1"
+
+[dev-dependencies]
+serde = "1"
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order", "unbounded_depth"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

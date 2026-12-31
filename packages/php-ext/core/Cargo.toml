@@ -1,0 +1,19 @@
+[package]
+name = "rojson-php"
+version = "0.5.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT"
+publish = false
+
+[lib]
+name = "rojson_php"
+crate-type = ["staticlib"]
+
+[dependencies]
+libc = "0.2"
+rojson = "0.5.0"
+
+[profile.release]
+lto = true
+codegen-units = 1

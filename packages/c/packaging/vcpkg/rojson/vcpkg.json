@@ -1,0 +1,18 @@
+{
+  "name": "rojson",
+  "version": "0.5.0",
+  "description": "Reads and writes ROJSON documents, for C11 and C++17",
+  "homepage": "https://rojson.org",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    },
+    "zlib"
+  ]
+}

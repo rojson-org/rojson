@@ -1,0 +1,3 @@
+# Inside this repository, the PHP extension uses the Rust library next to it.
+[patch.crates-io]
+rojson = { path = "packages/rust" }

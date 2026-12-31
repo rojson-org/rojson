@@ -1,0 +1,10 @@
+bin/Debug/
+bin/Release/
+build/
+.gradle/
+node_modules/
+obj/
+__pycache__/
+target/
+vendor/
+.venv/

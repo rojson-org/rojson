@@ -1,0 +1,13 @@
+name: rojson
+
+services:
+  php:
+    image: rojson-php:${PHP_VERSION:-8.4}
+    build:
+      context: ../../..
+      dockerfile: packages/php-ext/docker/Dockerfile
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.4}
+    network_mode: none
+    volumes:
+      - .:/data:ro

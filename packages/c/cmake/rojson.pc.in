@@ -1,0 +1,11 @@
+prefix=${pcfiledir}/../..
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+
+Name: rojson
+Description: Reads and writes ROJSON documents
+Version: @PROJECT_VERSION@
+Requires.private: zlib
+Libs: -L${libdir} -lrojson
+Libs.private: -lm
+Cflags: -I${includedir}

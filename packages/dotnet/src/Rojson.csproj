@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Rojson</RootNamespace>
+    <PackageId>Rojson</PackageId>
+    <Version>0.5.0</Version>
+    <Description>Stores and transports data in .rojson files. Each field name is written once, and you can open only the fields you need. No dependencies.</Description>
+    <Authors>Renato Oliva</Authors>
+    <Copyright>Copyright (c) 2026 Renato Oliva</Copyright>
+    <PackageProjectUrl>https://rojson.org</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>json serialization columnar binary</PackageTags>
+    <RepositoryUrl>https://github.com/rojson-org/rojson</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Rojson.Tests" />
+    <None Include="../README.md;../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

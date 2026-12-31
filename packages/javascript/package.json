@@ -1,0 +1,22 @@
+{
+  "name": "rojson",
+  "version": "0.5.0",
+  "license": "MIT",
+  "description": "Stores and transports data in .rojson files. Each field name is written once, and you can open only the fields you need",
+  "author": "Renato Oliva",
+  "homepage": "https://rojson.org",
+  "repository": { "type": "git", "url": "git+https://github.com/rojson-org/rojson.git", "directory": "packages/javascript" },
+  "bugs": "https://github.com/rojson-org/rojson/issues",
+  "keywords": ["json", "serialization", "columnar", "binary"],
+  "type": "module",
+  "types": "./rojson.d.mts",
+  "exports": {
+    ".": { "types": "./rojson.d.mts", "default": "./rojson.mjs" }
+  },
+  "files": ["rojson.mjs", "rojson.d.mts"],
+  "sideEffects": false,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node test/test_rojson.mjs"
+  }
+}
