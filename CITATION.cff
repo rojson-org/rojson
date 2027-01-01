@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use ROJSON in your work, please cite it with these details.
+type: software
+title: "ROJSON: specification, libraries and tests"
+abstract: >-
+  ROJSON stores and transports data in .rojson files. The data is written in
+  columns, each field name is written once, and a reader can open only the
+  fields that it needs. This repository has the specification, the
+  conformance tests, the libraries and examples.
+authors:
+  - given-names: Renato
+    family-names: Oliva
+version: 0.5.0
+license: MIT
+repository-code: https://github.com/rojson-org/rojson
+url: https://rojson.org
+keywords:
+  - serialization
+  - data format
+  - binary format
+  - columnar storage
+  - json
